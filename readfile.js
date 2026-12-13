@@ -1,3 +1,4 @@
+// Synchronous read
 const fs = require("fs");
 
 try {
@@ -15,3 +16,14 @@ fs.readFile("example.txt", "utf8", (err, data) => {
     console.log("Isi file:", data);
   }
 });
+
+// promise based
+async function readFilePromise() {
+  try {
+    const data = await fs.promises.readFile("example.txt", "utf8");
+    console.log("Isi file:", data);
+  } catch (err) {
+    console.error("Error reading file:", err);
+  }
+}
+readFilePromise();
